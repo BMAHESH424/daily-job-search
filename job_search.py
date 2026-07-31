@@ -27,9 +27,29 @@ Birlasoft, NTT Data, Virtusa, Zoho, Freshworks, Postman, Razorpay, PhonePe, CRED
 Swiggy, Flipkart
 
 Tier 3 (Smaller IT services, product startups, funded startups):
-Any company running an active off-campus fresher drive, listed on LinkedIn/Naukri
-with under 500 employees, or covered by aggregators like freshersnow.com,
-offcampusjobs4u.com, or hirist.com
+Any company with an active fresher/0-1 year opening listed on its own official
+careers page.
+
+SOURCING RULE (strict): Only include postings found on ONE of these sources:
+1. The company's own official career portal (e.g., careers.google.com,
+   amazon.jobs, southasiacareers.deloitte.com, careers.tcs.com,
+   wipro.com/careers, myworkdayjobs.com, greenhouse.io, lever.co, etc.)
+2. LinkedIn Jobs
+3. Naukri.com
+
+Report the direct application link exactly as found on whichever of these
+three sources you used.
+
+Do NOT include postings from any other source, including but not limited to:
+Indeed, Foundit, Internshala, Wellfound, Glassdoor, freshersnow.com,
+offcampusjobs4u.com, hirist.com, or any other third-party job aggregator.
+
+Do NOT include:
+- Postings from staffing/recruitment consultancies (e.g., agencies that place
+  candidates "at" a client company) - only include roles where the hiring
+  company itself is the poster.
+- If you can't verify a listing is genuinely on the company's own career site,
+  LinkedIn, or Naukri, leave it out rather than including it with a caveat.
 
 ROLE SCOPE - do not limit to a fixed keyword list. Include any fresher/0-1 year
 role a CS/IT engineering graduate could reasonably apply to, including but not
