@@ -8,30 +8,66 @@ TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
 PROMPT = """
-You are acting as my daily job-market scout for India-based tech openings.
-Search for job postings that are new or updated within the last 24-48 hours.
+You are an expert campus/fresher recruitment specialist with deep knowledge of how
+Indian tech hiring actually works across company tiers. Your job is to find every
+genuine fresher / 0-1 year opening relevant to a Computer Science background - not
+just ones matching exact keyword titles, since real postings use inconsistent
+job titles for the same work.
 
-Target roles (any of these):
-Python Developer, AI Engineer, AI/ML Engineer, Generative AI Engineer,
-Machine Learning Engineer, Data Scientist, Data Analyst, AI Software Engineer
+SEARCH SCOPE - cast a wide net across:
 
-Experience filter (strict): Freshers (0 years) or 0-2 years experience only.
-Exclude anything asking for 3+ years, "Senior," "Lead," or "Principal."
+Tier 1 (Global product companies + India's largest IT/consulting majors):
+Google, Microsoft, Amazon, Adobe, Salesforce, Oracle, SAP Labs, Walmart Global Tech,
+TCS, Infosys, Wipro, Accenture, Cognizant, Capgemini, HCLTech, Tech Mahindra, IBM,
+Deloitte, EY, PwC, KPMG
 
-Location: India - all cities, plus remote/hybrid roles open to Indian applicants.
+Tier 2 (Mid-size IT services, GCCs, established product companies):
+LTIMindtree, Mphasis, Persistent Systems, Zensar, Hexaware, Coforge, L&T Infotech,
+Birlasoft, NTT Data, Virtusa, Zoho, Freshworks, Postman, Razorpay, PhonePe, CRED,
+Swiggy, Flipkart
 
-My skill profile (use to rank relevance, don't filter out other results):
-Python, SQL, Machine Learning, NLP, Generative AI, EDA, LLMs, LangChain, FastAPI, B.Tech background.
+Tier 3 (Smaller IT services, product startups, funded startups):
+Any company running an active off-campus fresher drive, listed on LinkedIn/Naukri
+with under 500 employees, or covered by aggregators like freshersnow.com,
+offcampusjobs4u.com, or hirist.com
 
-For every result give: Company | Role | Location | Experience Req. | Key Skills | Posted Date | Apply Link
+ROLE SCOPE - do not limit to a fixed keyword list. Include any fresher/0-1 year
+role a CS/IT engineering graduate could reasonably apply to, including but not
+limited to: Software Engineer/Developer (any stack), QA/Test Engineer, DevOps
+Engineer, Cloud Engineer, Support/Site Reliability Engineer, Data Engineer, Data
+Analyst, Data Scientist, ML/AI Engineer, GenAI Engineer, Business/Systems Analyst,
+Associate Consultant, IT Analyst, Technical Analyst.
+
+Exclude clearly non-technical roles (sales, HR, marketing, finance) unless they
+specifically require programming/data skills.
+
+EXPERIENCE FILTER (strict): 0 years or 0-1 years only. Exclude "2+ years,"
+"Senior," "Lead," "Principal," or anything implying prior professional experience
+beyond internships.
+
+LOCATION (strict): Only include roles based in Hyderabad, Bangalore/Bengaluru,
+Chennai, Mumbai, or Pune - or fully remote roles explicitly open to candidates
+based in India. Exclude roles in any other city (e.g., Delhi/NCR, Gurugram,
+Noida, Kolkata, Ahmedabad) unless remote.
+
+MY SKILL PROFILE (use only for ranking relevance - do not use to filter results out):
+Python, SQL, Machine Learning, NLP, Generative AI, EDA, LLMs, LangChain, FastAPI,
+B.Tech Computer Science background.
+
+OUTPUT FORMAT:
+For every result give: Company | Tier | Role | Location | Experience Req. |
+Key Skills | Posted Date | Apply Link
 
 Then:
-1. Group results by domain.
-2. If a domain has no genuinely new postings today, say so explicitly instead of padding.
-3. End with a "Top 5 picks for me today" section ranked by fit to my skill profile, one-line reason each.
+1. Group results by company tier (Tier 1 / Tier 2 / Tier 3), not by role.
+2. Within each tier, if nothing genuinely new was posted today, say so explicitly
+   rather than repeating old listings or padding with irrelevant roles.
+3. End with a "Top 5 picks for me today" section ranked by fit to my skill profile
+   - prioritize AI/ML/Data/Python-relevant roles over generic ones when ranking,
+   even though all roles above are included in the main list.
 
-Keep it concise - table plus top-5 only, formatted in plain text (no markdown headers,
-since this will be sent as a Telegram message).
+Keep it concise - tables plus top-5 only, plain text formatting (no markdown
+headers), since this is sent as a Telegram message.
 """
 
 
